@@ -103,13 +103,48 @@ switch ($programStudi) {
         <p>Semester: <?php echo $semester . " (" . $keteranganSemester . ")"; ?></p>
         <p>Sisa semester hingga batas: <?php echo $sisaSemester; ?></p>
         <p>Pemeriksaan rentang semester: <?php echo $statusSemester; ?></p>
+        <p>IPK: <?php echo number_format($ipk, 2, ',', '.'); ?></p>
+        <p>Catatan tambahan: <?php echo $catatanTambahan === null ? "Belum ada" : $catatanTambahan; ?></p>
 
-        <h3>Target Belajar</h3>
+
+        <h3>Target Belajar (Perulangan for)</h3>
         <ol>
-          <li>Memahami struktur HTML5.</li>
-          <li>Menyusun halaman web semantik</li>
-          <li>Memvalidasi dokumen HTML.</li>
+          <?php
+          for ($i = 1; $i <= 5; $i++) {
+            echo "<li>Target belajar ke-" . $i . ": ";
+            switch ($i) {
+              case 1:
+                echo "Memahami sintaks dasar PHP.";
+                break;
+              case 2:
+                echo "Menggunakan variabel dan konstanta.";
+                break;
+              case 3:
+                echo "Menerapkan operator dan percabangan.";
+                break;
+              case 4:
+                echo "Menggunakan perulangan for dan while.";
+                break;
+              default:
+                echo "Belum dipetakan";
+                break;
+            }
+            echo "</li>";
+          }
+          ?>
         </ol>
+
+        <h3>Semester (Perulangan while):</h3>
+        <ol>
+          <?php
+          $nomorSemester = 1;
+          while ($nomorSemester <= 3) {
+            echo "<li>Semester " . $nomorSemester . "</li>";
+            $nomorSemester++;
+          }
+          ?>
+        </ol>
+
       </article>
     </section>
 
@@ -118,7 +153,8 @@ switch ($programStudi) {
       <p>
         Kunjungi <a href="https://github.com/username">profil GitHub saya</a>.
       </p>
-      <form id="contactForm" action="index.html" method="get">
+      <form id="contactForm" action="index.php" method="get" novalidate>
+
         <div class="form-group">
           <label for="nama">Nama Lengkap</label><br />
           <input
@@ -206,7 +242,7 @@ switch ($programStudi) {
   </main>
 
   <footer>
-    <p>&copy; 2026 Nama Mhasiswa [NIM]</p>
+    <p>&copy; <?= date("Y") ?> <?php echo $namaMahasiswa; ?> [<?= $nim ?>]</p>
   </footer>
   <script src="script.js"></script>
 </body>

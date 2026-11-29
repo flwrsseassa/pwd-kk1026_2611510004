@@ -1,10 +1,16 @@
 <?php
 # Bagian 1: Variabel, Konstanta, dan Tipe Data
+// P7: penggunaan GET
+if (isset($_GET['nama'])) {
+  $nama = $_GET['nama'];
+  echo "Nama yang diterima: " . htmlspecialchars($nama, ENT_QUOTES, 'UTF-8');
+}
+
 $nim = "2611510004";
 $namaMahasiswa = "Dhea Safira";
 $programStudi = "TI";
 $tahunAkademik = "2026/2027";
-$semester = 1;
+$semester = 2;
 $ipk = 3.75;
 $statusAktif = true;
 $catatanTambahan = null;

@@ -1,9 +1,19 @@
 <?php
-# ini untuk penulisan variabel
-$nama = "Dhea Safira";
-// ini untuk penulisan konstanta
-const phi = 3.14;
+# Bagian 1: Variabel, Konstanta, dan Tipe Data
+$nim = "2611510004";
+$namaMahasiswa = "Dhea Safira";
+$programStudi = "TI";
+$tahunAkademik = "2026/2027";
+$semester = 1;
+$ipk = 3.75;
+$statusAktif = true;
+$catatanTambahan = null;
+
+// Konstanta (tanpa tanda $)
+const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
+const PROFIL_GITHUB = "https://github.com/flwrsseassa/pwd-kk1026_2611510004.git";
 ?>
+
 
 <!doctype html>
 <html lang="id">
@@ -11,14 +21,14 @@ const phi = 3.14;
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Profil <?php echo $nama ?></title>
+  <title>Profil <?php echo $namaMahasiswa ?></title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
   <header>
     <div class="header-top">
-      <h1>Profil <?php echo $nama ?></h1>
+      <h1>Profil <?php echo $namaMahasiswa ?></h1>
       <button
         class="nav-toggle"
         id="navToggle"
@@ -43,9 +53,9 @@ const phi = 3.14;
     <section id="home">
       <h2>Selamat Datang</h2>
       <p>
-        Halo, saya <?= $nama ?>. Saya sedang mempelajari Pemograman Web
-        Dasar dengan <?= phi ?>.
+        Halo, saya <strong><?php echo $namaMahasiswa; ?></strong>. Saya sedang mempelajari matakuliah <strong><?php print NAMA_MATA_KULIAH; ?></strong> pada tahun akademik <?= $tahunAkademik ?>.
       </p>
+
       <img
         width="150px"
         height="200px"

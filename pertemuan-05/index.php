@@ -21,17 +21,63 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		$minat = [];
 	}
 
-	// Menyimpan semua data formulir ke dalam satu larik asosiatif di session.
-	$_SESSION["form_data"] = [
-		"nama"         => $nama,
-		"email"        => $email,
-		"semester"     => $semesterForm,
-		"tanggal"      => $tanggal,
-		"jenis_pesan"  => $jenisPesan,
-		"minat"        => $minat,
-		"prodi"        => $prodi,
-		"pesan"        => $pesan,
-	];
+	// Konversi larik minat menjadi teks sesuai kolom varchar(50)
+	$minatStr = implode(", ", $minat);
+
+	// Konversi semester ke integer sesuai kolom tinyint
+	$semesterInt = (int) $semesterForm;
+
+	// P12: INSERT menggunakan MySQLi prepared statement
+	$stmt = mysqli_prepare(
+		$koneksi,
+		"INSERT INTO tbl_kontak_2611510004 
+     (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) 
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+	);
+
+	if ($stmt === false) {
+		$_SESSION["flash_message"] = [
+			"type" => "error",
+			"text" => "Gagal menyiapkan kueri: " . mysqli_error($koneksi)
+		];
+	} else {
+		// s=string, i=integer
+		// nama(s), email(s), semester(i), tanggal(s), jenis_pesan(s), minat(s), prodi(s), pesan(s)
+		mysqli_stmt_bind_param(
+			$stmt,
+			"ssisssss",
+			$nama,
+			$email,
+			$semesterInt,
+			$tanggal,
+			$jenisPesan,
+			$minatStr,
+			$prodi,
+			$pesan
+		);
+
+		if (mysqli_stmt_execute($stmt)) {
+			$_SESSION["flash_message"] = [
+				"type" => "success",
+				"text" => "Data berhasil disimpan ke database."
+			];
+		} else {
+			$_SESSION["flash_message"] = [
+				"type" => "error",
+				"text" => "Gagal menyimpan data: " . mysqli_stmt_error($stmt)
+			];
+		}
+
+		mysqli_stmt_close($stmt);
+	}
+
+
+	//siapkan flash message dengan .form-feedback-error atau .form-feedback-success
+	// (sudah ditangani di blok INSERT di atas dengan $_SESSION["flash_message"])
+
+	// PRG: mengarahkan kembali ke halaman sebelum menghasilkan keluaran HTML.
+	header("Location: index.php#contact");
+	exit;
 
 	// PRG: mengarahkan kembali ke halaman sebelum menghasilkan keluaran HTML.
 	header("Location: index.php#contact");
@@ -217,6 +263,13 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 			</p>
 
 			<form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
+				<?php if (isset($_SESSION["flash_message"])): ?>
+					<p class="form-feedback-<?= bersihkan($_SESSION["flash_message"]["type"]); ?>" data-form-feedback aria-live="polite">
+						<?= bersihkan($_SESSION["flash_message"]["text"]); ?>
+					</p>
+					<?php unset($_SESSION["flash_message"]); ?>
+				<?php endif; ?>
+
 				<div class="form-group">
 					<label for="nama">Nama Lengkap</label><br />
 					<input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required />
@@ -272,13 +325,13 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 				<p class="form-feedback" data-form-feedback aria-live="polite"></p>
 			</form>
 
-			<?php if (isset($_SESSION["form_data"])): ?>
+			<?php if (count($daftarKontak) > 0): ?>
 				<?php
-				// Larik asosiatif untuk menghubungkan nama field dengan label.
+				// Larik asosiatif untuk menghubungkan nama kolom dengan label.
 				/*
-				kunci larik tidak harus berupa angka. 
-				Kunci dapat berupa teks yang memiliki makna tertentu.
-				*/
+	kunci larik tidak harus berupa angka. 
+	Kunci dapat berupa teks yang memiliki makna tertentu.
+	*/
 				$labelMap = [
 					"nama"        => "Nama Lengkap",
 					"email"       => "Email",
@@ -289,33 +342,22 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 				];
 				?>
 				<article id="hasilKontak" class="submission-result" aria-live="polite">
-					<h3>Data Formulir yang Dikirim</h3>
+					<h3>Data Kontak dari Database (tbl_kontak_2611510004)</h3>
 
-					<?php foreach ($labelMap as $key => $label): ?>
-						<p><strong><?= bersihkan($label); ?>:</strong> <?= bersihkan($_SESSION["form_data"][$key]); ?></p>
+					<?php foreach ($daftarKontak as $kontak): ?>
+						<?php foreach ($labelMap as $key => $label): ?>
+							<p><strong><?= bersihkan($label); ?>:</strong> <?= bersihkan($kontak[$key]); ?></p>
+						<?php endforeach; ?>
+
+						<p><strong>Topik yang Diminati:</strong> <?= bersihkan($kontak["minat"]); ?></p>
+
+						<p><strong>Pesan:</strong> <?= nl2br(bersihkan($kontak["pesan"])); ?></p>
+
+						<hr />
 					<?php endforeach; ?>
-
-					<?php
-					/*
-						$key untuk mendapatkan kunci larik.
-						$label untuk mendapatkan nilai larik.
-						$key untuk mengakses data formulir pada $_SESSION["form_data"].
-					*/
-					?>
-
-					<p><strong>Topik yang Diminati:</strong></p>
-					<?php if (count($_SESSION["form_data"]["minat"]) > 0): ?>
-						<ul>
-							<?php foreach ($_SESSION["form_data"]["minat"] as $topik): ?>
-								<li><?= bersihkan($topik); ?></li>
-							<?php endforeach; ?>
-						</ul>
-					<?php else: ?>
-						<p>Belum ada topik yang dipilih.</p>
-					<?php endif; ?>
-
-					<p><strong>Pesan:</strong> <?= nl2br(bersihkan($_SESSION["form_data"]["pesan"])); ?></p>
 				</article>
+			<?php else: ?>
+				<p>Belum ada data pada tabel tbl_kontak_2611510004.</p>
 			<?php endif; ?>
 		</section>
 	</main>

@@ -11,3 +11,4 @@ pada pertemuan ke-03, saya:
 7. Menambahkan penerimaan parameter URL menggunakan $\_GET, mengaktifkan contactForm.submit() pada script.js setelah validasi klien berhasil, serta menguji pengiriman data formulir dengan metode GET.
 8. Menyimpan salinan demonstrasi GET sebagai indexGet.php, mengubah metode formulir utama index.php menjadi POST, menyesuaikan atribut checkbox menjadi minat[] serta pembaruan selector pada script.js.
 9. Menerapkan normalisasi trim(), validasi kelengkapan, tipe data, format email, dan nilai pilihan di sisi peladen (PHP), serta menampilkan pesan kesalahan dan hasil data POST secara aman menggunakan htmlspecialchars().
+10. Menerapkan pengelolaan state sementara menggunakan PHP Session (session_start()) dan pola Post-Redirect-Get (PRG) menggunakan header('Location: index.php') agar data hasil pengiriman tetap tampil setelah redirect serta mencegah pengiriman ulang formulir saat halaman dimuat ulang.

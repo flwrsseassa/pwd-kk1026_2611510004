@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 // P7: Normalisasi dan Validasi Sisi Peladen (POST)
 $nama = trim((string) ($_POST['nama'] ?? ''));
 $email = trim((string) ($_POST['email'] ?? ''));
@@ -114,8 +116,33 @@ switch ($programStudi) {
     $fokusProgramStudi = "Belum ditentukan";
 }
 
-?>
+// P7: Menyimpan data ke session dan Redirect (PRG)
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $_SESSION['pesanKesalahan'] = $pesanKesalahan;
+  $_SESSION['nama'] = $nama;
+  $_SESSION['email'] = $email;
+  $_SESSION['semester'] = $semesterForm;
+  $_SESSION['tanggal'] = $tanggal;
+  $_SESSION['jenis_pesan'] = $jenisPesan;
+  $_SESSION['prodi'] = $prodi;
+  $_SESSION['minat'] = $minat;
+  $_SESSION['pesan'] = $pesan;
 
+  header('Location: index.php');
+  exit;
+}
+
+// Mengambil kembali data dari session setelah redirect (GET)
+$pesanKesalahan = $_SESSION['pesanKesalahan'] ?? '';
+$nama = $_SESSION['nama'] ?? '';
+$email = $_SESSION['email'] ?? '';
+$semesterForm = $_SESSION['semester'] ?? '';
+$tanggal = $_SESSION['tanggal'] ?? date("Y-m-d");
+$jenisPesan = $_SESSION['jenis_pesan'] ?? '';
+$prodi = $_SESSION['prodi'] ?? '';
+$minat = $_SESSION['minat'] ?? '';
+$pesan = $_SESSION['pesan'] ?? '';
+?>
 
 <!doctype html>
 <html lang="id">
@@ -226,7 +253,9 @@ switch ($programStudi) {
         <p class="form-feedback-error">
           <?= htmlspecialchars($pesanKesalahan, ENT_QUOTES, 'UTF-8') ?>
         </p>
+        <?php unset($_SESSION['pesanKesalahan']); ?>
       <?php endif; ?>
+
 
       <p>
         Kunjungi <a href="https://github.com/username">profil GitHub saya</a>.
@@ -317,8 +346,8 @@ switch ($programStudi) {
         <button type="reset">Batal</button>
         <p id="formFeedback"></p>
       </form>
-      <?php if ($_SERVER['REQUEST_METHOD'] === 'POST'): ?>
-        <h3>Data yang Diterima Peladen</h3>
+      <?php if (!empty($nama)): ?>
+        <h3>Data Formulir yang sudah dikirim</h3>
         <p>Nama: <?= htmlspecialchars($nama, ENT_QUOTES, 'UTF-8') ?></p>
         <p>Email: <?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?></p>
         <p>Semester: <?= htmlspecialchars($semesterForm, ENT_QUOTES, 'UTF-8') ?></p>

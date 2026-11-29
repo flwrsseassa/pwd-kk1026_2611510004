@@ -10,3 +10,4 @@ pada pertemuan ke-03, saya:
 6. Menerapkan perulangan for dan while untuk menampilkan daftar target belajar dan nomor semester, menggunakan fungsi bawaan number_format() dan date(), memeriksa nilai NULL, serta menyesuaikan atribut action formulir menjadi index.php. Seluruh fitur telah diuji melalui localhost dan berjalan tanpa galat.
 7. Menambahkan penerimaan parameter URL menggunakan $\_GET, mengaktifkan contactForm.submit() pada script.js setelah validasi klien berhasil, serta menguji pengiriman data formulir dengan metode GET.
 8. Menyimpan salinan demonstrasi GET sebagai indexGet.php, mengubah metode formulir utama index.php menjadi POST, menyesuaikan atribut checkbox menjadi minat[] serta pembaruan selector pada script.js.
+9. Menerapkan normalisasi trim(), validasi kelengkapan, tipe data, format email, dan nilai pilihan di sisi peladen (PHP), serta menampilkan pesan kesalahan dan hasil data POST secara aman menggunakan htmlspecialchars().

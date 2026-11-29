@@ -6,3 +6,4 @@ pada pertemuan ke-03, saya:
 2. menguji fungsionalitas dari fitur yang sudah dikembangkan, hasilnya fitus dari pertemuan-02 bisa digunakan semua.
 3. mengganti index.html menjadi index.php, kemudian saya menguji ulang, fitur lama masih tetap berfungsi.
 4. Menambahkan deklarasi variabel, konstanta, dan berbagai tipe data PHP (string, integer, float, boolean, null), kemudian menampilkan hasilnya ke halaman HTML serta memverifikasi hasil render melalui View Page Source.
+5. Menerapkan operator aritmetika, perbandingan, logika, serta struktur percabangan (if-elseif-else, ternary, dan switch-case-default) untuk menampilkan detail profil mahasiswa secara dinamis.

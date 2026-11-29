@@ -1,11 +1,18 @@
 <?php
-# Bagian 1: Variabel, Konstanta, dan Tipe Data
-// P7: penggunaan GET
-if (isset($_GET['nama'])) {
-  $nama = $_GET['nama'];
+// P7: penggunaan POST
+if (isset($_POST['nama'])) {
+  $nama = $_POST['nama'];
   echo "Nama yang diterima: " . htmlspecialchars($nama, ENT_QUOTES, 'UTF-8');
 }
+$email = $_POST['email'] ?? '';
+$semesterForm = $_POST['semester'] ?? '';
+$tanggal = $_POST['tanggal'] ?? '';
+$jenisPesan = $_POST['jenis_pesan'] ?? '';
+$prodi = $_POST['prodi'] ?? '';
+$pesan = $_POST['pesan'] ?? '';
+$minat = $_POST['minat'] ?? [];
 
+# Bagian 1: Variabel, Konstanta, dan Tipe Data
 $nim = "2611510004";
 $namaMahasiswa = "Dhea Safira";
 $programStudi = "TI";
@@ -159,7 +166,7 @@ switch ($programStudi) {
       <p>
         Kunjungi <a href="https://github.com/username">profil GitHub saya</a>.
       </p>
-      <form id="contactForm" action="index.php" method="get" novalidate>
+      <form id="contactForm" action="index.php" method="post" novalidate>
 
         <div class="form-group">
           <label for="nama">Nama Lengkap</label><br />
@@ -217,10 +224,11 @@ switch ($programStudi) {
         </div>
         <div class="form-group">
           <p>Topik yang Diminati</p>
-          <input type="checkbox" id="minat-html" name="minat" value="HTML" />
+          <input type="checkbox" id="minat-html" name="minat[]" value="HTML" />
           <label for="minat-html">HTML</label>
-          <input type="checkbox" id="minat-css" name="minat" value="CSS" />
+          <input type="checkbox" id="minat-css" name="minat[]" value="CSS" />
           <label for="minat-css">CSS</label>
+
         </div>
         <div class="form-group">
           <label for="prodi">Program Studi</label><br />

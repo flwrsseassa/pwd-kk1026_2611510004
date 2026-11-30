@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once("fungsi.php");
+require_once("koneksi.php");
 
 // P7: Normalisasi dan Validasi Sisi Peladen (POST)
 $nama = trim((string) ($_POST['nama'] ?? ''));
@@ -143,6 +144,11 @@ $jenisPesan = $_SESSION['jenis_pesan'] ?? '';
 $prodi = $_SESSION['prodi'] ?? '';
 $minat = $_SESSION['minat'] ?? '';
 $pesan = $_SESSION['pesan'] ?? '';
+
+// Pertemuan 4 (P11): Mengambil seluruh data kontak dari MySQL (READ)
+$sql = "SELECT * FROM tbl_kontak_2611510004 ORDER BY id DESC";
+$result = mysqli_query($conn, $sql);
+
 ?>
 
 <!doctype html>
@@ -347,26 +353,22 @@ $pesan = $_SESSION['pesan'] ?? '';
 				<button type="reset">Batal</button>
 				<p id="formFeedback"></p>
 			</form>
-			<?php if (!empty($nama)): ?>
-				<h3>Data Formulir yang sudah dikirim</h3>
-				<p>Nama: <?= htmlspecialchars($nama, ENT_QUOTES, 'UTF-8') ?></p>
-				<p>Email: <?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?></p>
-				<p>Semester: <?= htmlspecialchars($semesterForm, ENT_QUOTES, 'UTF-8') ?></p>
-				<p>Tanggal kunjungan: <?= htmlspecialchars($tanggal, ENT_QUOTES, 'UTF-8') ?></p>
-				<p>Jenis pesan: <?= htmlspecialchars($jenisPesan, ENT_QUOTES, 'UTF-8') ?></p>
-				<p>Program studi: <?= htmlspecialchars($prodi, ENT_QUOTES, 'UTF-8') ?></p>
-				<p>Minat:</p>
-				<?php if (is_array($minat) && count($minat) > 0): ?>
-					<ul>
-						<?php foreach ($minat as $topik): ?>
-							<li><?= htmlspecialchars((string) $topik, ENT_QUOTES, 'UTF-8') ?></li>
-						<?php endforeach; ?>
-					</ul>
-				<?php else: ?>
-					<p>Tidak ada minat yang dipilih.</p>
-				<?php endif; ?>
-				<p>Pesan:</p>
-				<p><?= nl2br(htmlspecialchars($pesan, ENT_QUOTES, 'UTF-8')) ?></p>
+			<?php if ($result && mysqli_num_rows($result) > 0): ?>
+				<h3>Data formulir yang sudah dikirim (MySQL)</h3>
+				<?php while ($row = mysqli_fetch_assoc($result)): ?>
+					<article class="submission-result" style="margin-bottom: 16px; border-bottom: 1px solid #cbd5e1; padding-bottom: 12px;">
+						<p><strong>Nama Lengkap:</strong> <?= bersihkan($row['nama']) ?></p>
+						<p><strong>Email:</strong> <?= bersihkan($row['email']) ?></p>
+						<p><strong>Semester:</strong> <?= bersihkan($row['semester']) ?></p>
+						<p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($row['tanggal']) ?></p>
+						<p><strong>Jenis Pesan:</strong> <?= bersihkan($row['jenis_pesan']) ?></p>
+						<p><strong>Program Studi:</strong> <?= bersihkan($row['prodi']) ?></p>
+						<p><strong>Topik yang Diminati:</strong> <?= bersihkan($row['minat']) ?></p>
+						<p><strong>Pesan:</strong> <?= nl2br(bersihkan($row['pesan'])) ?></p>
+					</article>
+				<?php endwhile; ?>
+			<?php else: ?>
+				<p>Belum ada data kontak yang tersimpan di basis data.</p>
 			<?php endif; ?>
 		</section>
 	</main>

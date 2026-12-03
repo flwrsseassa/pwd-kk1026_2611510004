@@ -5,3 +5,4 @@ pada p7, saya melakukan:
 3. membuat koneksi.php dan menambahkan fitur untuk mengaktifkan session untuk flash message
 4. menambahkan file proses_tambah.php untuk menangani validasi server, sanitasi input, penyimpanan dengan MySQLi Prepared Statement, serta pola Post-Redirect-Get (PRG).
 5. menampilkan daftar peserta seminar dari database ke halaman index.php dengan pengamanan htmlspecialchars().
+6. menambahkan styling di penampilan data peserta

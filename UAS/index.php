@@ -1,5 +1,5 @@
+<?php require_once 'koneksi.php'; ?>
 <?php
-session_start();
 
 // P7: Memproses data formulir dan menyimpannya ke dalam session.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -293,8 +293,17 @@ switch ($programStudi) {
 
 		<section id="seminar">
 			<h2>Pendaftaran Seminar Teknologi</h2>
+			<?php if (isset($_SESSION['flash_message'])): ?>
+				<div style="padding: 10px; margin-bottom: 15px; border-radius: 5px; background-color: <?= $_SESSION['flash_type'] === 'success' ? '#d4edda' : '#f8d7da'; ?>; color: <?= $_SESSION['flash_type'] === 'success' ? '#155724' : '#721c24'; ?>;">
+					<?= htmlspecialchars($_SESSION['flash_message'], ENT_QUOTES, 'UTF-8'); ?>
+				</div>
+				<?php
+				unset($_SESSION['flash_message']);
+				unset($_SESSION['flash_type']);
+				?>
+			<?php endif; ?>
 
-			<form id="seminarForm" class="js-seminar-form" action="index.php" method="post" novalidate>
+			<form action="proses_tambah.php" method="POST">
 				<div class="form-group">
 					<label for="nama_peserta">Nama Peserta</label><br />
 
@@ -357,7 +366,7 @@ switch ($programStudi) {
 						required></textarea>
 				</div>
 
-				<button type="submit" name="kirim_seminar">Kirim</button>
+				<button type="submit">Kirim</button>
 				<button type="reset">Batal</button>
 				<p class="form-feedback" id="seminarFeedback" aria-live="polite"></p>
 			</form>
@@ -372,6 +381,63 @@ switch ($programStudi) {
 					<p><strong>Alasan Mengikuti Seminar:</strong> <?= nl2br(htmlspecialchars($_SESSION["alasan_seminar"] ?? "", ENT_QUOTES, "UTF-8")) ?></p>
 				</article>
 			<?php endif; ?>
+
+			<!-- TAHAP 3: MENAMPILKAN DATA PESERTA SEMINAR (READ) -->
+			<div style="margin-top: 30px;">
+				<h3>Daftar Peserta Terdaftar</h3>
+				<div style="overflow-x: auto;">
+					<table border="1" cellpadding="10" cellspacing="0" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+						<thead>
+							<tr style="background-color: #f2f2f2;">
+								<th>No</th>
+								<th>Nama Peserta</th>
+								<th>NIM</th>
+								<th>Program Studi</th>
+								<th>Pilihan Seminar</th>
+								<th>Alasan</th>
+								<th>Aksi</th>
+							</tr>
+						</thead>
+						<tbody>
+							<?php
+							$query = "SELECT * FROM tbl_uas_2611510004 ORDER BY id DESC";
+							$result = mysqli_query($conn, $query);
+							$no = 1;
+
+							if ($result && mysqli_num_rows($result) > 0):
+								while ($row = mysqli_fetch_assoc($result)):
+							?>
+									<tr>
+										<td><?= $no++; ?></td>
+										<td><?= htmlspecialchars($row['nama'], ENT_QUOTES, 'UTF-8'); ?></td>
+										<td><?= htmlspecialchars($row['nim'], ENT_QUOTES, 'UTF-8'); ?></td>
+										<td><?= htmlspecialchars($row['program_studi'], ENT_QUOTES, 'UTF-8'); ?></td>
+										<td><?= htmlspecialchars($row['pilihan_seminar'], ENT_QUOTES, 'UTF-8'); ?></td>
+										<td><?= nl2br(htmlspecialchars($row['alasan'], ENT_QUOTES, 'UTF-8')); ?></td>
+										<td>
+											<!-- Tombol Edit (Tahap 4) -->
+											<a href="edit.php?id=<?= $row['id']; ?>">Edit</a> |
+
+											<!-- Tombol Hapus via POST (Tahap 5) -->
+											<form action="hapus.php" method="POST" style="display:inline;" onsubmit="return confirm('Yakin ingin menghapus data peserta ini?');">
+												<input type="hidden" name="id" value="<?= $row['id']; ?>">
+												<button type="submit">Hapus</button>
+											</form>
+										</td>
+									</tr>
+								<?php
+								endwhile;
+							else:
+								?>
+								<tr>
+									<td colspan="7" style="text-align: center;">Belum ada peserta yang terdaftar.</td>
+								</tr>
+							<?php endif; ?>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
 		</section>
 	</main>
 

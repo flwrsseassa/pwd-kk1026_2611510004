@@ -1,15 +1,15 @@
 <?php
-// P11: Berkas koneksi PHP-MySQL (MySQLi) yang dapat digunakan kembali.
+// Konfigurasi koneksi ke basis data MySQL.
 $host = "localhost";
 $user = "root";
-$pass = "";
-$db   = "db_pwd_2611510004";
+$password = "";
+$database = "db_pwd_2611510004";
 
-$koneksi = mysqli_connect($host, $user, $pass, $db);
+// Membuat koneksi PHP dengan MySQL menggunakan MySQLi.
+mysqli_report(MYSQLI_REPORT_OFF);
+$koneksi = mysqli_connect($host, $user, $password, $database);
 
-// Penanganan kegagalan koneksi sesuai indikator P11.
+// Memeriksa keberhasilan koneksi.
 if (!$koneksi) {
-  die("Koneksi database gagal: " . mysqli_connect_error());
+  die("Koneksi ke basis data gagal.");
 }
-
-//mysqli_set_charset($koneksi, "utf8mb4");

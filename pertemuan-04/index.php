@@ -118,21 +118,45 @@ switch ($programStudi) {
 		$fokusProgramStudi = "Belum ditentukan";
 }
 
-// P7: Menyimpan data ke session dan Redirect (PRG)
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-	$_SESSION['pesanKesalahan'] = $pesanKesalahan;
-	$_SESSION['nama'] = $nama;
-	$_SESSION['email'] = $email;
-	$_SESSION['semester'] = $semesterForm;
-	$_SESSION['tanggal'] = $tanggal;
-	$_SESSION['jenis_pesan'] = $jenisPesan;
-	$_SESSION['prodi'] = $prodi;
-	$_SESSION['minat'] = $minat;
-	$_SESSION['pesan'] = $pesan;
+// Menyimpan data formulir ke database MySQL (INSERT) dan Redirect (PRG)
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+	$nama         = trim((string) ($_POST["nama"] ?? ""));
+	$email        = trim((string) ($_POST["email"] ?? ""));
+	$semesterForm = (int) ($_POST["semester"] ?? 0);
+	$tanggal      = trim((string) ($_POST["tanggal"] ?? ""));
+	$jenisPesan   = trim((string) ($_POST["jenis_pesan"] ?? ""));
+	$minatRaw     = $_POST["minat"] ?? [];
+	$prodi        = trim((string) ($_POST["prodi"] ?? ""));
+	$pesan        = trim((string) ($_POST["pesan"] ?? ""));
 
-	header('Location: index.php');
+	// Menggabungkan pilihan checkbox menjadi teks dipisahkan koma
+	$minat = is_array($minatRaw) ? implode(", ", $minatRaw) : trim((string) $minatRaw);
+
+	// Menyimpan data ke tabel tbl_kontak_2611510004
+	$sqlInsert = "INSERT INTO tbl_kontak_2611510004 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+	$stmt = mysqli_prepare($koneksi, $sqlInsert);
+
+	if ($stmt) {
+		mysqli_stmt_bind_param(
+			$stmt,
+			"ssisssss",
+			$nama,
+			$email,
+			$semesterForm,
+			$tanggal,
+			$jenisPesan,
+			$minat,
+			$prodi,
+			$pesan
+		);
+		mysqli_stmt_execute($stmt);
+		mysqli_stmt_close($stmt);
+	}
+
+	header("Location: index.php#contact");
 	exit;
 }
+
 
 // Mengambil kembali data dari session setelah redirect (GET)
 $pesanKesalahan = $_SESSION['pesanKesalahan'] ?? '';

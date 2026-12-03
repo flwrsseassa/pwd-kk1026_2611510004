@@ -339,34 +339,37 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 					<button type="reset">Batal</button>
 				<?php endif; ?>
 			</form>
+			<hr style="margin: 24px 0; border: 0; border-top: 1px solid #cbd5e1;" />
 
-			<article id="hasilKontak" class="submission-result" aria-live="polite">
-				<hr style="margin: 24px 0; border: 0; border-top: 1px solid #cbd5e1;" />
+			<h3>Daftar Pesan Kontak (Basis Data)</h3>
 
-				<h3>Daftar Pesan Kontak (Basis Data)</h3>
+			<?php if (count($daftarKontak) > 0): ?>
+				<?php $nomorUrut = 1; ?>
+				<?php foreach ($daftarKontak as $row): ?>
 
-				<?php if (count($daftarKontak) > 0): ?>
-					<?php $nomorUrut = 1; ?>
-					<?php foreach ($daftarKontak as $row): ?>
-						<article class="submission-result" style="margin-bottom: 16px;">
-							<h4>Data Kontak <?= $nomorUrut++; ?></h4>
-							<div style="margin-bottom: 12px;">
-								<a href="index.php?ubah=<?= $row['id']; ?>#contact" class="btn-aksi">Ubah</a>
-								<a href="index.php?hapus=<?= $row['id']; ?>" class="btn-aksi" onclick="return confirm('Yakin ingin menghapus data kontak ini?');">Hapus</a>
-							</div>
-							<p><strong>Nama Lengkap:</strong> <?= bersihkan($row["nama"]); ?></p>
-							<p><strong>Email:</strong> <?= bersihkan($row["email"]); ?></p>
-							<p><strong>Semester:</strong> <?= bersihkan($row["semester"]); ?></p>
-							<p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($row["tanggal"]); ?></p>
-							<p><strong>Jenis Pesan:</strong> <?= bersihkan($row["jenis_pesan"]); ?></p>
-							<p><strong>Topik yang Diminati:</strong> <?= bersihkan($row["minat"]); ?></p>
-							<p><strong>Program Studi:</strong> <?= bersihkan($row["prodi"]); ?></p>
-							<p><strong>Pesan:</strong> <?= nl2br(bersihkan($row["pesan"])); ?></p>
-						</article>
-					<?php endforeach; ?>
-				<?php else: ?>
-					<p>Belum ada data kontak di basis data.</p>
-				<?php endif; ?>
+					<article class="submission-result">
+						<h4>Data Kontak <?= $nomorUrut++; ?></h4>
+						<p><strong>ID:</strong> <?= bersihkan($row["id"]); ?></p>
+						<p><strong>Nama Lengkap:</strong> <?= bersihkan($row["nama"]); ?></p>
+						<p><strong>Email:</strong> <?= bersihkan($row["email"]); ?></p>
+						<p><strong>Semester:</strong> <?= bersihkan($row["semester"]); ?></p>
+						<p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($row["tanggal"]); ?></p>
+						<p><strong>Jenis Pesan:</strong> <?= bersihkan($row["jenis_pesan"]); ?></p>
+						<p><strong>Topik yang Diminati:</strong> <?= bersihkan($row["minat"]); ?></p>
+						<p><strong>Program Studi:</strong> <?= bersihkan($row["prodi"]); ?></p>
+						<p><strong>Pesan:</strong> <?= nl2br(bersihkan($row["pesan"])); ?></p>
+
+						<div class="card-actions">
+							<a href="index.php?ubah=<?= $row['id']; ?>#contact" class="btn-aksi">Ubah</a>
+							<a href="index.php?hapus=<?= $row['id']; ?>" class="btn-aksi btn-hapus" onclick="return confirm('Yakin ingin menghapus data kontak ini?');">Hapus</a>
+						</div>
+					</article>
+
+				<?php endforeach; ?>
+			<?php else: ?>
+				<p>Belum ada data kontak di basis data.</p>
+			<?php endif; ?>
+
 
 			</article>
 		</section>

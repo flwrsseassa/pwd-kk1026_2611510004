@@ -8,3 +8,4 @@ pada p7, saya melakukan:
 6. menambahkan styling di penampilan data peserta
 7. menambahkan file edit.php agar saat tombol Ubah diklik, kamu bisa mengedit data peserta tersebut.
 8. menambahkan file hapus.php agar tombol Hapus berwarna merah di bawah setiap kartu peserta berfungsi menghapus data dari database menggunakan metode POST dan Prepared Statement.
+9. menguji hasil yang sudah dibuat apakah berfungsi dengan semestinya dan ternyata berfungsi dengan baik sekali.

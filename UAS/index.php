@@ -1,5 +1,21 @@
 <?php require_once 'koneksi.php'; ?>
 <?php
+// Cek apakah sedang dalam mode edit (?edit=ID)
+$edit_data = null;
+if (isset($_GET['edit'])) {
+	$edit_id = intval($_GET['edit']);
+	if ($edit_id > 0) {
+		$stmt_edit = mysqli_prepare($conn, "SELECT * FROM tbl_uas_2611510004 WHERE id = ?");
+		mysqli_stmt_bind_param($stmt_edit, "i", $edit_id);
+		mysqli_stmt_execute($stmt_edit);
+		$res_edit  = mysqli_stmt_get_result($stmt_edit);
+		$edit_data = mysqli_fetch_assoc($res_edit);
+		mysqli_stmt_close($stmt_edit);
+	}
+}
+?>
+
+<?php
 
 // P7: Memproses data formulir dan menyimpannya ke dalam session.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -292,83 +308,66 @@ switch ($programStudi) {
 		</section>
 
 		<section id="seminar">
-			<h2>Pendaftaran Seminar Teknologi</h2>
+			<h2><?= $edit_data ? 'Ubah Data Pendaftaran Seminar' : 'Pendaftaran Seminar Teknologi'; ?></h2>
+
 			<?php if (isset($_SESSION['flash_message'])): ?>
 				<div style="padding: 10px; margin-bottom: 15px; border-radius: 5px; background-color: <?= $_SESSION['flash_type'] === 'success' ? '#d4edda' : '#f8d7da'; ?>; color: <?= $_SESSION['flash_type'] === 'success' ? '#155724' : '#721c24'; ?>;">
 					<?= htmlspecialchars($_SESSION['flash_message'], ENT_QUOTES, 'UTF-8'); ?>
 				</div>
-				<?php
-				unset($_SESSION['flash_message']);
-				unset($_SESSION['flash_type']);
-				?>
+				<?php unset($_SESSION['flash_message'], $_SESSION['flash_type']); ?>
 			<?php endif; ?>
 
-			<form action="proses_tambah.php" method="POST">
+			<!-- Jika sedang edit arahkan ke edit.php, jika baru arahkan ke proses_tambah.php -->
+			<form action="<?= $edit_data ? 'edit.php' : 'proses_tambah.php'; ?>" method="POST">
+				<?php if ($edit_data): ?>
+					<input type="hidden" name="id" value="<?= $edit_data['id']; ?>">
+				<?php endif; ?>
+
 				<div class="form-group">
 					<label for="nama_peserta">Nama Peserta</label><br />
-
-					<input
-						class="input-form"
-						type="text"
-						id="nama_peserta"
-						name="nama_peserta"
-						placeholder="Masukkan nama peserta"
-						minlength="3"
-						maxlength="50"
-						required />
+					<input class="input-form" type="text" id="nama_peserta" name="nama_peserta"
+						value="<?= htmlspecialchars($edit_data['nama'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
+						placeholder="Masukkan nama peserta" minlength="3" maxlength="50" required />
 				</div>
 
 				<div class="form-group">
 					<label for="nim_peserta">NIM</label><br />
-
-					<input
-						class="input-form"
-						type="text"
-						id="nim_peserta"
-						name="nim_peserta"
-						placeholder="Masukkan NIM"
-						required />
+					<input class="input-form" type="text" id="nim_peserta" name="nim_peserta"
+						value="<?= htmlspecialchars($edit_data['nim'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
+						placeholder="Masukkan NIM" required />
 				</div>
 
 				<div class="form-group">
 					<label for="prodi_peserta">Program Studi</label><br />
-
-					<input
-						class="input-form"
-						type="text"
-						id="prodi_peserta"
-						name="prodi_peserta"
-						placeholder="Masukkan program studi"
-						required />
+					<input class="input-form" type="text" id="prodi_peserta" name="prodi_peserta"
+						value="<?= htmlspecialchars($edit_data['program_studi'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
+						placeholder="Masukkan program studi" required />
 				</div>
 
 				<div class="form-group">
 					<label for="pilihan_seminar">Pilihan Seminar</label><br />
-
+					<?php $pilihan = $edit_data['pilihan_seminar'] ?? ''; ?>
 					<select class="input-form" id="pilihan_seminar" name="pilihan_seminar" required>
 						<option value="">-- Pilih Seminar --</option>
-						<option value="Artificial Intelligence">Artificial Intelligence</option>
-						<option value="Web Development">Web Development</option>
-						<option value="Cyber Security">Cyber Security</option>
-						<option value="Data Analytics">Data Analytics</option>
+						<option value="Artificial Intelligence" <?= $pilihan === 'Artificial Intelligence' ? 'selected' : ''; ?>>Artificial Intelligence</option>
+						<option value="Web Development" <?= $pilihan === 'Web Development' ? 'selected' : ''; ?>>Web Development</option>
+						<option value="Cyber Security" <?= $pilihan === 'Cyber Security' ? 'selected' : ''; ?>>Cyber Security</option>
+						<option value="Data Analytics" <?= $pilihan === 'Data Analytics' ? 'selected' : ''; ?>>Data Analytics</option>
 					</select>
 				</div>
 
 				<div class="form-group">
 					<label for="alasan_seminar">Alasan Mengikuti Seminar</label><br />
-
-					<textarea
-						class="input-form"
-						id="alasan_seminar"
-						name="alasan_seminar"
-						maxlength="300"
-						placeholder="Tuliskan alasan mengikuti seminar"
-						required></textarea>
+					<textarea class="input-form" id="alasan_seminar" name="alasan_seminar" maxlength="300"
+						placeholder="Tuliskan alasan mengikuti seminar" required><?= htmlspecialchars($edit_data['alasan'] ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
 				</div>
 
-				<button type="submit">Kirim</button>
-				<button type="reset">Batal</button>
-				<p class="form-feedback" id="seminarFeedback" aria-live="polite"></p>
+				<button type="submit"><?= $edit_data ? 'Simpan Perubahan' : 'Kirim'; ?></button>
+				<?php if ($edit_data): ?>
+					<a href="index.php#seminar" style="margin-left: 8px; text-decoration: none; padding: 4px 10px; border: 1px solid #888; background: #eee; color: #000; border-radius: 3px; font-size: 13.3px;">Batal</a>
+				<?php else: ?>
+					<button type="reset">Batal</button>
+				<?php endif; ?>
 			</form>
 
 			<!-- TAHAP 3: MENAMPILKAN DATA PESERTA SEMINAR (GAYA PERTEMUAN-05) -->
@@ -393,7 +392,7 @@ switch ($programStudi) {
 
 							<div style="margin-top: 12px; display: flex; gap: 8px;">
 								<!-- Tombol Ubah (Biru Dongker) -->
-								<a href="edit.php?id=<?= $row['id']; ?>" style="background-color: #003366; color: #ffffff; padding: 6px 14px; text-decoration: none; border-radius: 4px; font-size: 14px; display: inline-block;">Ubah</a>
+								<a href="index.php?edit=<?= $row['id']; ?>#seminar" style="background-color: #003366; color: #ffffff; padding: 6px 14px; text-decoration: none; border-radius: 4px; font-size: 14px; display: inline-block;">Ubah</a>
 
 								<!-- Tombol Hapus via POST (Merah) -->
 								<form action="hapus.php" method="POST" style="margin: 0;" onsubmit="return confirm('Yakin ingin menghapus data peserta ini?');">

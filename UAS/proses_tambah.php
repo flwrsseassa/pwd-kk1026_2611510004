@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     mysqli_stmt_bind_param($stmt, "sssss", $nama, $nim, $program_studi, $pilihan_seminar, $alasan);
 
     if (mysqli_stmt_execute($stmt)) {
-      $_SESSION['flash_message'] = "Pendaftaran seminar berhasil disimpan ke database!";
+      $_SESSION['flash_message'] = "Pendaftaran seminar berhasil dikirim";
       $_SESSION['flash_type']    = "success";
 
       // Pertahankan fitur baseline UTS (menampilkan data terakhir dikirim)

@@ -6,3 +6,4 @@ pada p7, saya melakukan:
 4. menambahkan file proses_tambah.php untuk menangani validasi server, sanitasi input, penyimpanan dengan MySQLi Prepared Statement, serta pola Post-Redirect-Get (PRG).
 5. menampilkan daftar peserta seminar dari database ke halaman index.php dengan pengamanan htmlspecialchars().
 6. menambahkan styling di penampilan data peserta
+7. menambahkan file edit.php agar saat tombol Ubah diklik, kamu bisa mengedit data peserta tersebut.

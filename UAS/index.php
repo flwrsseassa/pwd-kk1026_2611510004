@@ -371,17 +371,6 @@ switch ($programStudi) {
 				<p class="form-feedback" id="seminarFeedback" aria-live="polite"></p>
 			</form>
 
-			<?php if (isset($_SESSION["nama_peserta"])): ?>
-				<article id="hasilSeminar" class="submission-result" aria-live="polite">
-					<h3>Data Pendaftaran Seminar yang Dikirim</h3>
-					<p><strong>Nama Peserta:</strong> <?= htmlspecialchars($_SESSION["nama_peserta"] ?? "", ENT_QUOTES, "UTF-8") ?></p>
-					<p><strong>NIM:</strong> <?= htmlspecialchars($_SESSION["nim_peserta"] ?? "", ENT_QUOTES, "UTF-8") ?></p>
-					<p><strong>Program Studi:</strong> <?= htmlspecialchars($_SESSION["prodi_peserta"] ?? "", ENT_QUOTES, "UTF-8") ?></p>
-					<p><strong>Pilihan Seminar:</strong> <?= htmlspecialchars($_SESSION["pilihan_seminar"] ?? "", ENT_QUOTES, "UTF-8") ?></p>
-					<p><strong>Alasan Mengikuti Seminar:</strong> <?= nl2br(htmlspecialchars($_SESSION["alasan_seminar"] ?? "", ENT_QUOTES, "UTF-8")) ?></p>
-				</article>
-			<?php endif; ?>
-
 			<!-- TAHAP 3: MENAMPILKAN DATA PESERTA SEMINAR (GAYA PERTEMUAN-05) -->
 			<div style="margin-top: 30px;">
 				<h3>Daftar Peserta Seminar (Basis Data)</h3>
